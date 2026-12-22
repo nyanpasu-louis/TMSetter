@@ -1,6 +1,6 @@
 # TMSetter
 
-Windows 上使用 noMeiryoUI 设置的字体，可能会在系统重启资源管理器重启后被重置回默认，需要再次打开 noMeiryoUI 重设；使用 TranslucentTB 时，如果资源管理器在30秒内连续重启两次，TranslucentTB 会退出，手动把它重新打开。
+Windows 上使用 noMeiryoUI 设置的字体，可能会在系统重启/资源管理器重启后被重置回默认，需要再次打开 noMeiryoUI 重设；使用 TranslucentTB 时，如果资源管理器在30秒内连续重启两次，TranslucentTB 会退出，手动把它重新打开。
 
 TMSetter 在资源管理器重启后自动通过 noMeiryoUI 恢复系统字体，并在 TranslucentTB 退出后自动启动它。适用于 Windows 11 x64，需要 .NET 10 Desktop Runtime（x64）。
 
