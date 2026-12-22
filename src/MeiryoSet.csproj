@@ -11,8 +11,10 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
     <DebugType>embedded</DebugType>
-    <Product>MeiryoSet</Product>
-    <Description>桌面守护</Description>
+    <AssemblyName>TMSetter</AssemblyName>
+    <AssemblyTitle>TMSetter</AssemblyTitle>
+    <Product>TMSetter</Product>
+    <Description>TMSetter</Description>
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Desktop.ico" />

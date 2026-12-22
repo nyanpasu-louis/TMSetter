@@ -16,7 +16,7 @@ TMSetter 在资源管理器重启后通过 noMeiryoUI 恢复系统字体，并�
 - 每 3 秒检查一次桌面外壳。首次注册、保存修改、登录或桌面外壳进程重启后，等待桌面稳定约 3 秒，再将所选字体写入 6 组配置，调用 `noMeiryoUI.exe "配置文件路径" -set`。普通文件夹窗口的开关不会触发。程序不会关闭你手动打开的 noMeiryoUI。
 - noMeiryoUI 正常退出后会核对图标、调色板、提示、对话框、菜单的系统字体名称。勾选「强制修改标题栏字体」时增加 `-force`，同时核对标题栏。若应用失败，30 秒后再试一次。
 - Windows 11 的标题栏有兼容性限制，强制修改选项默认关闭。部分应用自行绘制的文字、任务栏及部分系统界面不遵循这些字体设置。参见 [noMeiryoUI 的使用限制](https://github.com/Tatsu-syo/noMeiryoUI#known-limitations) 和 [命令行及配置文件实现](https://github.com/Tatsu-syo/noMeiryoUI/blob/master/program/noMeiryoUI.cpp)。
-- 桌面就绪后，若本会话中没有 TranslucentTB 进程，则尝试启动它。商店版按本机应用标识调用 [Windows 应用激活接口](https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-iapplicationactivationmanager-activateapplication)，支持版本目录变化。独立版直接使用指定的 EXE。若程序频繁退出，启动间隔逐渐增加到最多 120 秒。手动退出 TranslucentTB 也会触发重新启动。
+- 桌面就绪后，若本会话中没有 TranslucentTB 进程，TMSetter 会请资源管理器启动它。商店版优先打开 Windows「应用程序」文件夹里的应用项，支持版本目录变化。独立版和商店入口不可用时的备用路径都由桌面 Shell 打开。若程序频繁退出，启动间隔逐渐增加到最多 120 秒。手动退出 TranslucentTB 也会触发重新启动。
 - 配置、生成的字体文件和日志位于 `%LOCALAPPDATA%\MeiryoSet\` 下的 `settings.json`、`fonts.ini` 和 `watch.log`。日志满 256 KiB 时保留上一份备份。
 
 ## 构建与测试
@@ -25,8 +25,7 @@ TMSetter 在资源管理器重启后通过 noMeiryoUI 恢复系统字体，并�
 
 ```powershell
 dotnet publish .\src -c Release -p:PublishSingleFile=true -o .\dist
-if ($LASTEXITCODE -eq 0) { Copy-Item -LiteralPath .\dist\MeiryoSet.exe -Destination .\dist\TMSetter.exe }
 dotnet run --project .\tests -c Release
 ```
 
-附加参数 `-- --local --render` 会检查这台电脑的默认安装路径、字体、桌面进程和商店激活接口，并在屏幕外渲染窗口，结果写到 `.build\test output`。可追加 `--dark --small` 检查深色窄窗口。测试不会写入自启项、重启资源管理器、改动系统字体或结束第三方应用。
+附加参数 `-- --local --render` 会检查这台电脑的默认安装路径、字体、桌面进程和 TranslucentTB 的商店应用入口，并在屏幕外渲染窗口，结果写到 `.build\test output`。可追加 `--dark --small` 检查深色窄窗口。测试不会写入自启项、重启资源管理器、改动系统字体或结束第三方应用。

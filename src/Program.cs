@@ -19,7 +19,7 @@ internal static class Program
         catch (Exception ex)
         {
             Settings.Log(ex.ToString());
-            if (!background) MessageBox.Show(ex.Message, "MeiryoSet", MessageBoxButton.OK, MessageBoxImage.Error);
+            if (!background) MessageBox.Show(ex.Message, "TMSetter", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

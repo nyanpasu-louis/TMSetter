@@ -23,6 +23,10 @@ static class Tests
         string folder = Path.GetFullPath(".build/test output");
         Directory.CreateDirectory(folder);
         var settings = new Settings();
+        var assembly = typeof(Settings).Assembly;
+        var info = System.Diagnostics.FileVersionInfo.GetVersionInfo(assembly.Location);
+        Check(assembly.GetName().Name == "TMSetter" && info.FileDescription == "TMSetter" &&
+              info.ProductName == "TMSetter", "TMSetter assembly, description and product");
         Check(settings.MeiryoExe() == @"C:\Program Files (x86)\noMeiryoUI\noMeiryoUI.exe", "Default path");
         Check(Settings.IsStore(settings.TaskbarExe()) &&
               Settings.IsStore(settings.TaskbarExe().Replace("2026.4.0.0", "2027.1.0.0")) &&
@@ -59,9 +63,9 @@ static class Tests
             var families = Desktop.Fonts();
             Console.WriteLine($"Fonts: {families.Length}, shell PID: {Desktop.ShellPid()}, TB: {Desktop.HasProcess("TranslucentTB")}");
             Check(families.Contains(settings.Face), "GDI default face");
-            var activation = Desktop.CreateActivationManager();
-            Marshal.FinalReleaseComObject(activation);
-            Console.WriteLine("PASS Store COM interface (no activation)");
+            using var shell = new DesktopShell();
+            string appId = shell.StoreItem().Path;
+            Check(appId == DesktopShell.AppId, "Explorer desktop and Store shortcut (no activation)");
             Settings.Save(Path.Combine(folder, "preview.ini"), (settings with { Face = "Consolas", Points = 13 }).FontProfile(), Encoding.Unicode);
         }
         if (!args.Contains("--render")) return;
