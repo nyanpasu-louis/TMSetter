@@ -1,0 +1,85 @@
+<Window x:Class="MeiryoSet.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TMSetter" Width="592" Height="265" MinWidth="496" MinHeight="265"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" FontSize="14"
+        FontFamily="Segoe UI Variable Text, Microsoft YaHei UI">
+    <Window.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,14,0"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Padding="20,13" BorderThickness="0,1,0,0"
+                BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="Remove" Click="Unregister" Visibility="Collapsed"
+                            Content="取消注册" Padding="12,6" Margin="0,0,8,0" TabIndex="7"/>
+                    <Button x:Name="RegisterButton" Click="Register" Style="{DynamicResource AccentButtonStyle}"
+                            MinWidth="104" Padding="14,6" Content="注册监听" TabIndex="8"/>
+                </StackPanel>
+                <Button x:Name="Status" Click="OpenOptions" TabIndex="6" Cursor="Hand"
+                        ToolTip="监听选项和日志" AutomationProperties.Name="监听状态与选项"
+                        HorizontalAlignment="Left" Background="Transparent" BorderThickness="0"
+                        Padding="0,2,6,2" HorizontalContentAlignment="Left">
+                    <Button.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="Force" Header="强制修改标题栏字体" IsCheckable="True"
+                                      ToolTip="Windows 11 可能不支持。更改后请保存。"/>
+                            <MenuItem Header="查看日志" Click="ShowLogs"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="Gray" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="StatusLabel" Text="未注册" FontSize="13"/>
+                        </StackPanel>
+                        <TextBlock x:Name="Notice" Text="注册后登录时自动启动" Margin="16,2,0,0"
+                                   TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                </Button>
+            </DockPanel>
+        </Border>
+        <Grid VerticalAlignment="Center" Margin="20,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="100"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="14"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="14"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Text="No!! Meiryo UI" Style="{StaticResource FieldLabel}" ToolTip="资源管理器重启后应用字体"/>
+            <TextBox x:Name="MeiryoPath" Grid.Column="1" FontSize="13" TabIndex="0"
+                     AutomationProperties.Name="noMeiryoUI 安装路径" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            <Button Grid.Column="2" Margin="8,0,0,0" Click="BrowseMeiryo" HorizontalAlignment="Stretch"
+                    Content="浏览…" TabIndex="1" AutomationProperties.Name="选择 noMeiryoUI 安装文件夹"/>
+
+            <TextBlock Grid.Row="2" Text="TranslucentTB" Style="{StaticResource FieldLabel}" ToolTip="退出后自动重启"/>
+            <Grid Grid.Row="2" Grid.Column="1">
+                <TextBox x:Name="TaskbarPath" FontSize="13" TabIndex="2"
+                         AutomationProperties.Name="TranslucentTB 程序路径" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                <TextBlock x:Name="PathSummary" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                           FontSize="13" TextTrimming="CharacterEllipsis" Visibility="Collapsed"/>
+            </Grid>
+            <Button Grid.Row="2" Grid.Column="2" Margin="8,0,0,0" Click="BrowseTaskbar" HorizontalAlignment="Stretch"
+                    Content="浏览…" TabIndex="3" AutomationProperties.Name="选择 TranslucentTB 程序"/>
+
+            <TextBlock Grid.Row="4" Text="系统字体" Style="{StaticResource FieldLabel}"/>
+            <ComboBox x:Name="Face" Grid.Row="4" Grid.Column="1" IsEditable="True" TabIndex="4"
+                      MaxDropDownHeight="255" IsTextSearchEnabled="True" AutomationProperties.Name="字体系列">
+                <ComboBox.ToolTip><ToolTip><TextBlock x:Name="Sample"/></ToolTip></ComboBox.ToolTip>
+                <ComboBox.ItemsPanel><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></ComboBox.ItemsPanel>
+            </ComboBox>
+            <ComboBox x:Name="Points" Grid.Row="4" Grid.Column="2" Margin="8,0,0,0" TabIndex="5"
+                      MaxDropDownHeight="230" ItemStringFormat="{}{0} pt" ToolTip="字号" AutomationProperties.Name="字号"/>
+        </Grid>
+    </DockPanel>
+</Window>
